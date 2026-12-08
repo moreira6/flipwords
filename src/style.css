@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap');
+
+:root {
+  font-family: "Nunito", "Trebuchet MS", sans-serif;
+  color: #18324b;
+  background: #eaf7fb;
+  font-synthesis: none;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #eaf8fc 0%, #f7fbff 100%);
+}
+button { font: inherit; cursor: pointer; border: 0; }
+.topbar {
+  min-height: 68px;
+  padding: 12px clamp(14px, 4vw, 48px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #fff;
+  box-shadow: 0 3px 15px #23516b12;
+}
+.brand { font-weight: 900; font-size: clamp(18px, 3vw, 25px); letter-spacing: .5px; color: #17617a; }
+.top-info { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.top-info span {
+  background: #e9f7fb;
+  border: 1px solid #c9e8f0;
+  border-radius: 999px;
+  padding: 7px 13px;
+  font-size: 13px;
+  font-weight: 900;
+  color: #24657b;
+}
+main { width: min(100% - 24px, 980px); margin: 24px auto 36px; }
+.game-shell {
+  background: #fff;
+  padding: clamp(10px, 2.2vw, 20px);
+  border-radius: 22px;
+  box-shadow: 0 12px 35px #1d526b16;
+}
+.game-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 2px 4px 14px; }
+.word-panel, .collected-box { display: flex; flex-direction: column; gap: 1px; }
+.word-panel small, .collected-box small { color: #6a8495; font-size: 11px; font-weight: 900; letter-spacing: 1px; }
+.word-panel strong { font-size: clamp(24px, 5vw, 34px); color: #176b85; letter-spacing: 3px; }
+.collected-box { text-align: right; }
+.collected-box strong { font-size: 22px; color: #df8c20; }
+.canvas-wrap {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #70c5ce;
+  border: 3px solid #d6edf2;
+  line-height: 0;
+}
+canvas { width: 100%; height: auto; display: block; touch-action: manipulation; }
+.overlay {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  padding: 16px; background: #12354b52; line-height: 1.4;
+}
+.overlay.hidden { display: none; }
+.dialog {
+  width: min(100%, 410px); text-align: center; padding: 25px 22px;
+  background: #fff; border: 4px solid #e5f4f7; border-radius: 22px;
+  box-shadow: 0 12px 35px #0b314633;
+}
+.dialog-emoji { font-size: 48px; line-height: 1.1; }
+.dialog h1 { margin: 8px 0 5px; font-size: clamp(24px, 5vw, 34px); color: #176b85; }
+.dialog p { margin: 7px 0 16px; color: #587184; }
+.dialog button, .modal-actions button {
+  background: #f5a623; color: #fff; font-weight: 900; padding: 13px 25px;
+  border-radius: 12px; box-shadow: 0 4px 0 #d17c12; transition: transform .1s;
+}
+.dialog button:active, .modal-actions button:active { transform: translateY(3px); box-shadow: 0 1px 0 #d17c12; }
+.dialog .hint { margin: 16px 0 0; font-size: 12px; }
+.game-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 12px 4px 0; color: #6a8495; font-size: 12px; font-weight: 800; }
+.score-rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
+.rule { background: #fff; border-radius: 14px; padding: 13px; display: flex; flex-direction: column; gap: 2px; box-shadow: 0 5px 18px #1d526b0c; }
+.rule b { color: #19738b; font-size: 18px; }
+.rule span { color: #718697; font-size: 12px; }
+.modal {
+  position: fixed; inset: 0; z-index: 5; display: grid; place-items: center;
+  padding: 14px; background: #102f45a8;
+}
+.modal.hidden { display: none; }
+.modal-card {
+  width: min(100%, 520px); max-height: 94vh; overflow: auto; text-align: center;
+  background: #fff; border-radius: 22px; padding: 22px; box-shadow: 0 18px 55px #071d2d66;
+}
+.modal-emoji { font-size: 38px; }
+.modal-card h2 { margin: 4px 0; color: #176b85; font-size: 27px; }
+.modal-instruction { color: #6c8291; margin: 6px 0 12px; font-size: 14px; }
+.target-hint { display: inline-block; background: #e9f7fb; color: #267087; padding: 6px 13px; border-radius: 999px; font-size: 13px; font-weight: 900; margin-bottom: 14px; }
+.slots, .letter-bank { display: flex; justify-content: center; flex-wrap: wrap; gap: 7px; min-height: 48px; }
+.slots { margin: 0 auto 18px; }
+.slot {
+  width: 42px; height: 48px; border: 2px dashed #9bc8d5; border-radius: 9px;
+  background: #f5fbfd; color: #176b85; font-size: 22px; font-weight: 900;
+}
+.slot.filled { border-style: solid; background: #e2f4f8; }
+.letter-bank { margin-bottom: 13px; }
+.letter-tile {
+  width: 42px; height: 46px; border-radius: 9px; background: #f5b33e;
+  color: #fff; font-size: 21px; font-weight: 900; box-shadow: 0 3px 0 #d48b1e;
+}
+.letter-tile:disabled { opacity: .25; cursor: default; box-shadow: none; }
+.feedback { min-height: 24px; font-weight: 900; color: #b34b37; margin: 5px 0 9px; }
+.feedback.good { color: #21945d; }
+.modal-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.modal-actions .secondary-button { background: #e7f1f4; color: #426477; box-shadow: 0 4px 0 #c4d9df; }
+@media (max-width: 600px) {
+  main { width: min(100% - 14px, 980px); margin-top: 12px; }
+  .topbar { align-items: flex-start; flex-direction: column; }
+  .top-info { justify-content: flex-start; }
+  .score-rules { grid-template-columns: 1fr; gap: 7px; }
+  .rule { padding: 9px 12px; flex-direction: row; align-items: center; justify-content: space-between; }
+  .rule b { font-size: 15px; }
+  .rule span { text-align: right; }
+  .game-footer { font-size: 10px; }
+  .slot, .letter-tile { width: 34px; height: 40px; }
+}
