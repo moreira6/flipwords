@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#70c5ce" />
+    <title>Flappy Words</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand">🐦 FLAPPY WORDS</div>
+        <div class="top-info">
+          <span id="phaseLabel">FASE 1 / 30</span>
+          <span id="scoreLabel">PONTOS: 0</span>
+        </div>
+      </header>
+
+      <main>
+        <section class="game-shell">
+          <div class="game-heading">
+            <div class="word-panel">
+              <small>PALAVRA DA VEZ</small>
+              <strong id="targetWord">SOL</strong>
+            </div>
+            <div class="collected-box">
+              <small>LETRAS COLETADAS</small>
+              <strong id="collectedCount">0 / 3</strong>
+            </div>
+          </div>
+
+          <div class="canvas-wrap">
+            <canvas id="game" width="900" height="560" aria-label="Jogo Flappy Words"></canvas>
+            <div class="overlay" id="overlay">
+              <div class="dialog">
+                <div class="dialog-emoji" id="dialogEmoji">🐤</div>
+                <h1 id="dialogTitle">Flappy Words</h1>
+                <p id="dialogText">Voe, desvie dos canos e colete todas as letras da palavra!</p>
+                <button id="mainButton">JOGAR</button>
+                <p class="hint">Clique, toque ou aperte ESPAÇO para voar</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="game-footer">
+            <span>⬆ Clique / toque / ESPAÇO para voar</span>
+            <span>Evite os canos e o chão!</span>
+          </div>
+        </section>
+
+        <section class="score-rules">
+          <div class="rule"><b>+1 ponto</b><span>por letra coletada</span></div>
+          <div class="rule"><b>+10 pontos</b><span>por palavra montada corretamente</span></div>
+          <div class="rule"><b>30 fases</b><span>com dificuldade progressiva</span></div>
+        </section>
+      </main>
+
+      <div class="modal hidden" id="wordModal" role="dialog" aria-modal="true" aria-labelledby="assembleTitle">
+        <div class="modal-card">
+          <div class="modal-emoji">🧩</div>
+          <h2 id="assembleTitle">Monte a palavra!</h2>
+          <p class="modal-instruction">Toque nas letras na ordem correta. Você pode tocar em um espaço para desfazer.</p>
+          <div class="target-hint" id="wordHint">Dica: SOL</div>
+          <div class="slots" id="slots"></div>
+          <div class="letter-bank" id="letterBank"></div>
+          <p class="feedback" id="wordFeedback" aria-live="polite"></p>
+          <div class="modal-actions">
+            <button class="secondary-button" id="clearWordButton">Limpar</button>
+            <button id="checkWordButton">CONFIRMAR PALAVRA</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
